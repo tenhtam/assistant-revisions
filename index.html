@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<!-- Claude Artifact capability: {"sample":{"images":true}} -->
+<!-- Capacités déclarées à la publication : {"sample":{"images":true},"db":{},"user":{}} -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Assistant révisions</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#5e687b;--line:#dce2ed;--accent:#4f46e5;--accent2:#edeaff;--good:#176b43;--goodbg:#e5f7ed;--bad:#9d2828;--badbg:#fff0ee;--shadow:0 12px 32px #1c2a4412}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111827;--panel:#1d2738;--ink:#eef2ff;--muted:#bbc4d6;--line:#3a465b;--accent:#a5a0ff;--accent2:#34304f;--good:#9be2b8;--goodbg:#173c2b;--bad:#ffaaa1;--badbg:#492727;--shadow:0 12px 32px #0004}
 @media(prefers-color-scheme:dark){:root[data-theme="auto"]{color-scheme:dark;--bg:#111827;--panel:#1d2738;--ink:#eef2ff;--muted:#bbc4d6;--line:#3a465b;--accent:#a5a0ff;--accent2:#34304f;--good:#9be2b8;--goodbg:#173c2b;--bad:#ffaaa1;--badbg:#492727;--shadow:0 12px 32px #0004}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent)}.app{max-width:1000px;margin:auto;padding:1rem}.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0 1rem}.brand{display:flex;gap:.7rem;align-items:center;font-size:1.2rem;font-weight:800}.brand-mark{background:var(--accent2);padding:.5rem;border-radius:14px}.top-actions{display:flex;gap:.5rem;align-items:center}.icon-button,.button{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:.65rem .9rem}.icon-button{font-size:1.1rem;min-width:44px;min-height:44px}.button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}.button.soft{background:var(--accent2);color:var(--accent);border-color:transparent}.button.danger{color:var(--bad);border-color:var(--bad)}.button.large{font-size:1.1rem;padding:.9rem 1.15rem}.banner{padding:.85rem 1rem;border-radius:14px;margin:.5rem 0 1rem;background:#fff2d6;color:#633f00;border:1px solid #e8c66c}.banner.error{background:var(--badbg);color:var(--bad);border-color:currentColor}.banner.success{background:var(--goodbg);color:var(--good);border-color:currentColor}.screen{display:none}.screen.active{display:block}.screen-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.2rem 0}.screen-heading h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}.muted{color:var(--muted)}.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.course-card,.panel,.question-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}.course-card{border-top:5px solid var(--course-color,#818cf8)}.course-card h2{margin:.2rem 0;font-size:1.1rem}.course-meta{color:var(--muted);font-size:.92rem}.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}.progress-track{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:.6rem 0}.progress-track span{display:block;height:100%;background:var(--accent);border-radius:9px}.progress-bars{display:flex;align-items:end;gap:5px;height:55px;margin:.5rem 0}.progress-bars span{flex:1;background:var(--accent);border-radius:5px 5px 0 0;min-height:4px}.wizard-steps{display:flex;gap:.4rem;margin:1rem 0}.wizard-step{flex:1;padding:.5rem;border-radius:10px;background:var(--line);text-align:center;font-size:.88rem}.wizard-step.current{background:var(--accent2);color:var(--accent);font-weight:700}.field{display:grid;gap:.35rem;margin:.75rem 0}.field input,.field select,.field textarea,textarea.text-entry,input.answer-input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.7rem}.field textarea{min-height:130px;resize:vertical}.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.file-list{display:grid;gap:.6rem;margin:.8rem 0}.file-item{display:flex;align-items:center;gap:.6rem;padding:.65rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.thumb{width:58px;height:58px;object-fit:cover;border-radius:8px;background:var(--line)}.file-name{flex:1;min-width:0;overflow-wrap:anywhere}.page-status{border-left:3px solid var(--accent);padding:.5rem .75rem;margin:.6rem 0;background:var(--accent2);border-radius:0 8px 8px 0}.page-edit{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin:.7rem 0}.page-edit textarea{min-height:110px;width:100%;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--panel)}.quiz-progress{display:flex;justify-content:space-between;color:var(--muted)}.answers{display:grid;gap:.65rem;margin:1rem 0}.answer-option{background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;padding:.8rem}.answer-option.selected{border:2px solid var(--accent);background:var(--accent2)}.answer-option.correct{border:2px solid var(--good);background:var(--goodbg)}.answer-option.incorrect{border:2px solid var(--bad);background:var(--badbg)}.feedback{padding:.85rem 1rem;border-radius:12px;background:var(--accent2);margin:1rem 0}.feedback.good{background:var(--goodbg);color:var(--good)}.feedback.bad{background:var(--badbg);color:var(--bad)}.word-bank{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.word-chip{border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:.4rem .7rem}.match-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:center;margin:.5rem 0}.match-row select{min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.dialog{width:min(94vw,560px);max-height:90vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:var(--shadow)}.dialog::backdrop{background:#10182799}.profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}.profile-choice{display:grid;justify-items:center;gap:.25rem;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--panel)}.profile-choice .avatar{font-size:2rem}.small-only .button,.small-only .answer-option{min-height:58px;font-size:1.08rem}.hidden{display:none!important}.course-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;padding:.75rem;border-radius:10px;background:var(--bg)}.flashcard{min-height:130px;display:grid;place-items:center;text-align:center;padding:1.25rem;font-size:1.25rem;border:1px dashed var(--accent);border-radius:16px}.visual{max-width:100%;overflow:auto;margin:.7rem 0}.visual svg{max-width:100%;height:auto}.footer-note{font-size:.85rem;color:var(--muted);margin:2rem 0;text-align:center}.checkbox-row{display:flex;align-items:flex-start;gap:.6rem}.checkbox-row input{margin-top:.3rem}.no-course{text-align:center;padding:3rem 1rem}.no-course .emoji{font-size:3rem}.settings-grid{display:grid;gap:.5rem}.status-pill{display:inline-block;padding:.2rem .55rem;border-radius:100px;background:var(--accent2);color:var(--accent);font-size:.82rem}@media(min-width:700px){.app{padding:1.5rem}.panel{padding:1.3rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+*{box-sizing:border-box}:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent)}.app{max-width:1000px;margin:auto;padding:1rem}.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0 1rem}.brand{display:flex;gap:.7rem;align-items:center;font-size:1.2rem;font-weight:800}.brand-mark{background:var(--accent2);padding:.5rem;border-radius:14px}.top-actions{display:flex;gap:.5rem;align-items:center}.icon-button,.button{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:.65rem .9rem}.icon-button{font-size:1.1rem;min-width:44px;min-height:44px}.button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}.button.soft{background:var(--accent2);color:var(--accent);border-color:transparent}.button.danger{color:var(--bad);border-color:var(--bad)}.button.large{font-size:1.1rem;padding:.9rem 1.15rem}.banner{padding:.85rem 1rem;border-radius:14px;margin:.5rem 0 1rem;background:#fff2d6;color:#633f00;border:1px solid #e8c66c}.banner.error{background:var(--badbg);color:var(--bad);border-color:currentColor}.banner.success{background:var(--goodbg);color:var(--good);border-color:currentColor}.screen{display:none}.screen.active{display:block}.screen-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.2rem 0}.screen-heading h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}.muted{color:var(--muted)}.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.course-card,.panel,.question-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}.course-card{border-top:5px solid var(--course-color,#818cf8)}.course-card h2{margin:.2rem 0;font-size:1.1rem}.course-meta{color:var(--muted);font-size:.92rem}.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}.progress-track{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:.6rem 0}.progress-track span{display:block;height:100%;background:var(--accent);border-radius:9px}.progress-bars{display:flex;align-items:end;gap:5px;height:55px;margin:.5rem 0}.progress-bars span{flex:1;background:var(--accent);border-radius:5px 5px 0 0;min-height:4px}.wizard-steps{display:flex;gap:.4rem;margin:1rem 0}.wizard-step{flex:1;padding:.5rem;border-radius:10px;background:var(--line);text-align:center;font-size:.88rem}.wizard-step.current{background:var(--accent2);color:var(--accent);font-weight:700}.field{display:grid;gap:.35rem;margin:.75rem 0}.field input,.field select,.field textarea,textarea.text-entry,input.answer-input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.7rem}.field textarea{min-height:130px;resize:vertical}.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.file-list{display:grid;gap:.6rem;margin:.8rem 0}.file-item{display:flex;align-items:center;gap:.6rem;padding:.65rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.thumb{width:58px;height:58px;object-fit:cover;border-radius:8px;background:var(--line)}.file-name{flex:1;min-width:0;overflow-wrap:anywhere}.page-status{border-left:3px solid var(--accent);padding:.5rem .75rem;margin:.6rem 0;background:var(--accent2);border-radius:0 8px 8px 0}.page-edit{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin:.7rem 0}.page-edit textarea{min-height:110px;width:100%;border:1px solid var(--line);border-radius:8px;padding:.65rem;background:var(--panel)}.quiz-progress{display:flex;justify-content:space-between;color:var(--muted)}.answers{display:grid;gap:.65rem;margin:1rem 0}.answer-option{background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;padding:.8rem}.answer-option.selected{border:2px solid var(--accent);background:var(--accent2)}.answer-option.correct{border:2px solid var(--good);background:var(--goodbg)}.answer-option.incorrect{border:2px solid var(--bad);background:var(--badbg)}.feedback{padding:.85rem 1rem;border-radius:12px;background:var(--accent2);margin:1rem 0}.feedback.good{background:var(--goodbg);color:var(--good)}.feedback.bad{background:var(--badbg);color:var(--bad)}.word-bank{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.word-chip{border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:.4rem .7rem}.match-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:center;margin:.5rem 0}.match-row select{min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.dialog{width:min(94vw,560px);max-height:90vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:var(--shadow)}.dialog::backdrop{background:#10182799}.profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}.profile-choice{display:grid;justify-items:center;gap:.25rem;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--panel)}.profile-choice .avatar{font-size:2rem}.small-only .button,.small-only .answer-option{min-height:58px;font-size:1.08rem}.hidden{display:none!important}.course-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;padding:.75rem;border-radius:10px;background:var(--bg)}.flashcard{min-height:130px;display:grid;place-items:center;text-align:center;padding:1.25rem;font-size:1.25rem;border:1px dashed var(--accent);border-radius:16px}.visual{max-width:100%;overflow:auto;margin:.7rem 0}.visual svg{max-width:100%;height:auto}.footer-note{font-size:.85rem;color:var(--muted);margin:2rem 0;text-align:center}.checkbox-row{display:flex;align-items:flex-start;gap:.6rem}.checkbox-row input{margin-top:.3rem}.no-course{text-align:center;padding:3rem 1rem}.no-course .emoji{font-size:3rem}.settings-grid{display:grid;gap:.5rem}.status-pill{display:inline-block;white-space:nowrap;padding:.2rem .55rem;border-radius:100px;background:var(--accent2);color:var(--accent);font-size:.82rem}@media(min-width:700px){.app{padding:1.5rem}.panel{padding:1.3rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">📚</span><span>Assistant révisions</span></div>
-    <div class="top-actions"><button class="icon-button" id="profileButton" aria-label="Changer de profil">🙂</button><button class="icon-button" id="settingsButton" aria-label="Réglages">⚙️</button></div>
+    <div class="top-actions"><span class="status-pill" id="modePill" role="status">…</span><button class="icon-button" id="profileButton" aria-label="Changer de profil">🙂</button><button class="icon-button" id="settingsButton" aria-label="Réglages">⚙️</button></div>
   </header>
-  <div id="aiBanner" class="banner error" role="status">L’assistant IA n’est pas disponible dans cet environnement. Ouvre cette application comme Artifact Claude avec la capacité IA activée pour extraire les cours et créer des exercices.</div>
+  <div id="aiBanner" class="banner hidden" role="status">Vérification de l’assistant IA…</div>
   <div id="storageBanner" class="banner hidden" role="status"></div>
   <div id="notice" class="banner hidden" role="status"></div>
 
@@ -37,7 +37,7 @@
         <h2>Ajoute des photos ou un PDF</h2>
         <div class="banner">Parents : les photos sélectionnées sont envoyées à un modèle d’IA pour les lire. Évite les pages avec des noms, coordonnées ou autres informations personnelles. Les images ne sont pas conservées.</div>
         <label class="checkbox-row"><input type="checkbox" id="privacyAck"><span>J’ai compris : ne pas envoyer de page contenant des informations personnelles.</span></label>
-        <div class="row" style="margin-top:1rem"><label class="button" for="fileInput">📷 Ajouter photos / PDF</label><input class="hidden" id="fileInput" type="file" accept="image/*,application/pdf" capture="environment" multiple></div>
+        <div class="row" style="margin-top:1rem"><label class="button" for="cameraInput" id="cameraLabel">📷 Prendre une photo</label><input class="hidden" id="cameraInput" type="file" accept="image/*" capture="environment"><label class="button" for="fileInput">📁 Choisir des photos ou un PDF</label><input class="hidden" id="fileInput" type="file" accept="image/*,application/pdf" multiple></div><p class="muted" id="imageLimitNote"></p>
         <p class="muted">Jusqu’à 12 photos ou un PDF de 20 pages. 25 Mo maximum par fichier.</p><div id="fileList" class="file-list"></div>
         <div class="row"><button class="button" data-home>Annuler</button><button class="button primary" id="toCourseInfo" disabled>Continuer</button></div>
       </section>
@@ -71,73 +71,203 @@
       <div class="screen-heading"><div><h1 id="resultsTitle">Bravo pour tes efforts !</h1><p id="resultsSummary" class="muted"></p></div></div><div id="resultDetails" class="panel"></div><div class="row"><button class="button primary" id="retryMistakes">Réviser mes erreurs</button><button class="button" data-home>Retour à mes cours</button></div>
     </section>
   </main>
-  <p class="footer-note">Tes cours restent dans ton espace privé ou sur cet appareil. Les photos ne sont pas conservées.</p>
+  <p class="footer-note" id="footerNote">Tes cours restent dans ton espace privé ou sur cet appareil. Les photos ne sont pas conservées.</p>
 </div>
 
 <dialog class="dialog" id="profileDialog" aria-labelledby="profileTitle"><h2 id="profileTitle">Qui révise aujourd’hui ?</h2><p class="muted">Choisis un pseudo, un avatar et un niveau. Pas besoin de nom, d’e-mail ou d’âge exact.</p><div id="profileChoices" class="profile-list"></div><form id="profileForm"><h3>Créer un profil</h3><label class="field">Pseudo<input id="profileName" maxlength="20" autocomplete="off" required></label><label class="field">Avatar<select id="profileAvatar"><option>🐼</option><option>🦊</option><option>🐸</option><option>🐯</option><option>🐢</option><option>🐙</option><option>🦄</option><option>🚀</option></select></label><label class="field">Niveau<select id="profileLevel"><option value="petits">Petits · CP–CE2</option><option value="moyens">Moyens · CM1–5e</option><option value="grands">Grands · 4e–Terminale</option></select></label><button class="button primary" type="submit">Créer le profil</button></form><button class="button hidden" id="closeProfile">Fermer</button></dialog>
 
-<dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Réglages</h2><div class="settings-grid"><label class="field">Thème<select id="themeSelect"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label><label class="field">Niveau<select id="settingsLevel"><option value="petits">Petits · CP–CE2</option><option value="moyens">Moyens · CM1–5e</option><option value="grands">Grands · 4e–Terminale</option></select></label><p><strong>Stockage :</strong> <span id="storageModeText">Vérification…</span></p><p class="muted">Si le stockage privé Artifact refuse l’écriture, les données restent sur cet appareil dans ce navigateur.</p><div class="banner">Parents : les photos de cours sont envoyées à l’IA pour lecture. Évite toute information personnelle dans les images.</div><button class="button danger" id="clearProfileData">Effacer toutes les données de ce profil</button><button class="button" id="closeSettings">Fermer</button></div></dialog>
+<dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Réglages</h2><div class="settings-grid"><label class="field">Thème<select id="themeSelect"><option value="auto">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label><label class="field">Niveau<select id="settingsLevel"><option value="petits">Petits · CP–CE2</option><option value="moyens">Moyens · CM1–5e</option><option value="grands">Grands · 4e–Terminale</option></select></label><p><strong>Stockage :</strong> <span id="storageModeText">Vérification…</span></p><p class="muted">Si l’espace privé de ton compte refuse l’écriture (accès en lecture seule), les données restent sur cet appareil, dans ce navigateur.</p><p><strong>IA :</strong> <span id="aiModeText">Vérification…</span></p><div class="banner">Parents : les photos de cours sont envoyées à l’IA pour lecture. Évite toute information personnelle dans les images.</div><button class="button danger" id="clearProfileData">Supprimer ce profil et toutes ses données</button><button class="button" id="closeSettings">Fermer</button></div></dialog>
 
 <dialog class="dialog" id="courseDialog" aria-labelledby="courseDialogTitle"><h2 id="courseDialogTitle"></h2><div id="courseDialogContent"></div><div class="row"><button class="button primary" id="dialogRevise">Réviser</button><button class="button danger" id="deleteCourse">Supprimer ce cours</button><button class="button" id="closeCourseDialog">Fermer</button></div></dialog>
+
+<dialog class="dialog" id="confirmDialog" aria-labelledby="confirmText"><p id="confirmText"></p><label class="field hidden" id="confirmTypeField"><span id="confirmTypeLabel"></span><input id="confirmTypeInput" autocomplete="off"></label><div class="row"><button class="button" id="confirmNo" type="button">Annuler</button><button class="button danger" id="confirmYes" type="button">Confirmer</button></div></dialog>
 
 <script>
 'use strict';
 
-// Artifact host adapters and task-specific model settings.
-const CAPABILITIES = { sample: { images: true } };
-const MODEL_BY_TASK = { extraction: 'quick', generation: 'quick', correction: 'quick' };
+// ---------------------------------------------------------------------------
+// Adaptation au runtime Artifact Claude (contrat 0.2.99)
+// Capacités déclarées à la publication : {sample:{images:true}, db:{}, user:{}}
+// IA : claude.use("sample") → sample.json(input, {modelTier:"quick", images, signal, cache:false})
+// Données : claude.use("db") + claude.use("user") → data/users/<id>/<clé>, repli localStorage.
+// Les images ne sont jamais écrites dans db ni dans localStorage, et cache:false
+// empêche le runtime de conserver les réponses liées aux images.
+// ---------------------------------------------------------------------------
 const APP_KEY = 'assistant-revisions-v1';
+const LOCAL_PREFIX = APP_KEY + '/';
 const SUBJECT_COLORS = ['#818cf8','#34d399','#fb923c','#f472b6','#38bdf8','#a78bfa'];
-const state = { profiles: [], activeProfileId: null, profileData: {}, storageMode: 'local', courses: [], selectedCourseId: null, questions: [], questionIndex: 0, answers: [], mistakes: [], retryMode: false, theme: 'auto', preferredCount: 10, preferredDifficulty: 'moyen' };
+const MAX_DOC_BYTES = 240 * 1024; // un document db est limité à 256 KiB
+const HISTORY_CAP = 100;
+const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const state = { profiles: [], activeProfileId: null, storageMode: 'local', storageReason: '', courses: [], selectedCourseId: null, questions: [], questionIndex: 0, answers: [], mistakes: [], retryMode: false, theme: 'auto', preferredCount: 10, preferredDifficulty: 'moyen' };
+const RT = { sample: null, db: null, user: null, uid: null, limits: null, quick: false, aiBlocked: false, inClaude: false };
 let fileItems = [];
 let extractedPages = [];
 let cancelReadingRequested = false;
+let readingCtl = null;
 let activeCourseId = null;
 
 const $ = id => document.getElementById(id);
 function createId() { const cryptoObject = globalThis.crypto; return cryptoObject && typeof cryptoObject.randomUUID === 'function' ? cryptoObject.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); }
-const dialogs = { profile: $('profileDialog'), settings: $('settingsDialog'), course: $('courseDialog') };
+const dialogs = { profile: $('profileDialog'), settings: $('settingsDialog'), course: $('courseDialog'), confirm: $('confirmDialog') };
 const screens = ['homeScreen','addScreen','quizSetupScreen','quizScreen','resultsScreen'].map($);
-const aiAvailable = () => typeof globalThis.sample === 'function';
+const aiAvailable = () => !!RT.sample && !RT.aiBlocked;
+const imagesAvailable = () => aiAvailable() && !!(RT.limits && RT.limits.images);
+class AppError extends Error { constructor(code, message) { super(message || code); this.code = code; } }
 
 function showNotice(message, type) {
   const node = $('notice');
   node.textContent = message;
   node.className = 'banner ' + (type || '');
   node.classList.remove('hidden');
-  window.setTimeout(() => node.classList.add('hidden'), 6500);
+  clearTimeout(showNotice.timer);
+  showNotice.timer = window.setTimeout(() => node.classList.add('hidden'), 6500);
 }
 function showScreen(id) { screens.forEach(screen => screen.classList.toggle('active', screen.id === id)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function setTheme(theme) { state.theme = theme; document.documentElement.dataset.theme = theme; $('themeSelect').value = theme; }
-function profileKey(id) { return 'data/users/' + id; }
-function storageKey() { return APP_KEY + '/' + profileKey(state.activeProfileId || 'profiles'); }
-function useLocalStorage() { state.storageMode = 'local'; $('storageModeText').textContent = 'Sur cet appareil (stockage privé indisponible).'; $('storageBanner').textContent = 'Tes données sont enregistrées uniquement sur cet appareil. Elles ne seront pas visibles sur les appareils de tes amis.'; $('storageBanner').classList.remove('hidden'); }
+function askConfirm(message, yesLabel, mustType) {
+  return new Promise(resolve => {
+    const d = dialogs.confirm, field = $('confirmTypeField'), input = $('confirmTypeInput'), yes = $('confirmYes');
+    $('confirmText').textContent = message; yes.textContent = yesLabel || 'Confirmer';
+    // Confirmation renforcée : le bouton reste inactif tant que le texte exact n’est pas saisi.
+    field.classList.toggle('hidden', !mustType); input.value = '';
+    $('confirmTypeLabel').textContent = mustType ? 'Écris « ' + mustType + ' » pour confirmer' : '';
+    yes.disabled = !!mustType;
+    input.oninput = () => { yes.disabled = input.value.trim() !== mustType; };
+    const done = value => {
+      d.removeEventListener('close', onClose); yes.onclick = null; $('confirmNo').onclick = null; input.oninput = null; yes.disabled = false;
+      // L’événement « close » est asynchrone : on attend qu’il soit passé avant d’enchaîner, sinon il annulerait la confirmation suivante.
+      if (d.open) { d.addEventListener('close', () => resolve(value), { once: true }); d.close(); } else resolve(value);
+    };
+    const onClose = () => done(false);
+    d.addEventListener('close', onClose);
+    yes.onclick = () => { if (mustType && input.value.trim() !== mustType) return; done(true); }; $('confirmNo').onclick = () => done(false);
+    d.showModal(); if (mustType) input.focus();
+  });
+}
+
+// ---------- Runtime ----------
+async function initRuntime() {
+  const c = globalThis.claude;
+  if (!c || typeof c.use !== 'function') return;
+  RT.inClaude = true;
+  const [s, d, u] = await Promise.all(['sample', 'db', 'user'].map(name => Promise.resolve(c.use(name)).catch(() => null)));
+  RT.sample = s; RT.db = d; RT.user = u;
+  if (s) { try { RT.limits = await s.limits(); } catch (error) { RT.limits = null; } }
+  const tiers = RT.limits && RT.limits.modelTiers;
+  RT.quick = !tiers || tiers.includes('quick'); // absent = les trois niveaux sont acceptés (types 0.2.99)
+  if (u) { try { RT.uid = await u.id(); } catch (error) { RT.uid = null; } }
+}
+function refreshAiBanner() {
+  const banner = $('aiBanner');
+  let text = '';
+  if (!RT.inClaude) text = 'L’assistant IA n’est pas disponible : cette page n’est pas ouverte dans Claude.';
+  else if (!RT.sample) text = 'L’assistant IA n’est pas disponible dans cet affichage. La lecture des cours et la création d’exercices sont désactivées.';
+  else if (RT.aiBlocked) text = 'L’IA n’est pas autorisée pour cet Artifact sur ce compte. La lecture des cours et la création d’exercices sont désactivées.';
+  banner.textContent = text; banner.className = 'banner error' + (text ? '' : ' hidden');
+  const lim = RT.limits && RT.limits.images;
+  $('cameraLabel').classList.toggle('hidden', !imagesAvailable());
+  $('imageLimitNote').textContent = !aiAvailable() ? '' : lim
+    ? 'Photos : ' + lim.mediaTypes.map(t => t.replace('image/', '').toUpperCase()).join(', ') + ' · ' + Math.round(lim.maxInputBytes / 1048576) + ' Mo maximum par image envoyée · lues une par une.'
+    : 'La lecture de photos n’est pas possible dans cet affichage. Un PDF contenant du texte reste utilisable.';
+  $('aiModeText').textContent = !aiAvailable() ? 'Indisponible.' : RT.quick
+    ? 'Claude, niveau rapide (quick). Chaque appel utilise ton propre quota Claude.'
+    : 'Le niveau rapide (quick) n’est pas proposé ici : le niveau par défaut est utilisé, plus lent. Chaque appel utilise ton propre quota Claude.';
+}
+
+// ---------- Stockage : data/users/<id>/<clé> ou localStorage ----------
+const profilesKey = () => 'app';
+const profileKey = id => 'p_' + id;
+const courseKey = id => 'c_' + id;
+function setStorageMode(mode, reason) {
+  state.storageMode = mode; state.storageReason = reason || '';
+  if (mode === 'db') {
+    $('modePill').textContent = '☁️ Espace privé';
+    $('modePill').title = 'Données enregistrées dans l’espace privé de ton compte Claude';
+    $('storageModeText').textContent = 'Espace privé de ton compte Claude (data/users/…), visible seulement par toi, sur tous tes appareils.';
+    $('storageBanner').classList.add('hidden');
+  } else {
+    $('modePill').textContent = '💾 Cet appareil';
+    $('modePill').title = 'Données enregistrées uniquement dans ce navigateur';
+    $('storageModeText').textContent = 'Sur cet appareil, dans ce navigateur (localStorage). ' + state.storageReason;
+    $('storageBanner').textContent = 'Mode appareil : ' + state.storageReason + ' Tes données restent dans ce navigateur et ne se retrouvent pas sur tes autres appareils.';
+    $('storageBanner').classList.remove('hidden');
+  }
+}
+async function decideStorage() {
+  if (!RT.db) return setStorageMode('local', 'Le stockage privé Claude n’est pas disponible ici.');
+  if (!RT.uid) return setStorageMode('local', 'Aucun compte Claude identifié pour cette visite.');
+  let can = null;
+  try { can = await RT.user.can('data.write'); } catch (error) { can = null; }
+  if (can === false) return setStorageMode('local', 'Ton accès à cet Artifact est en lecture seule.');
+  setStorageMode('db'); // null = non précisé : la première écriture refusée décidera
+}
+const dbRef = key => RT.db.collection('data/users/' + RT.uid).doc(key);
+async function dbCall(fn) {
+  try { return await fn(); }
+  catch (error) { if (error && error.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); return fn(); } throw error; }
+}
+function localGet(key) { try { const raw = localStorage.getItem(LOCAL_PREFIX + key); return raw ? JSON.parse(raw) : null; } catch (error) { throw new AppError('local_read', 'Je ne peux pas lire les données de ce navigateur. Vérifie ses réglages de stockage.'); } }
+function localSet(key, value) { try { localStorage.setItem(LOCAL_PREFIX + key, JSON.stringify(value)); } catch (error) { throw new AppError('local_write', 'Je ne peux pas enregistrer sur cet appareil. Libère de l’espace ou vérifie les réglages du navigateur.'); } }
+function localDel(key) { try { localStorage.removeItem(LOCAL_PREFIX + key); } catch (error) { throw new AppError('local_write', 'Je ne peux pas effacer ces données dans le navigateur.'); } }
+const DB_REFUSED = ['invalid_argument', 'not_granted', 'revoked', 'capability_disabled', 'capability_removed'];
+function switchToLocal(reason) {
+  if (state.storageMode === 'local') return;
+  setStorageMode('local', reason);
+  try { // reprend en local ce qui est en mémoire (jamais d’image)
+    localSet(profilesKey(), { profiles: state.profiles });
+    if (state.activeProfileId) { localSet(profileKey(state.activeProfileId), profilePayload()); state.courses.forEach(course => { if (course.text) localSet(courseKey(course.id), { text: course.text }); }); }
+  } catch (error) { /* signalé à la prochaine écriture */ }
+  showNotice('Passage en mode appareil : ' + reason, 'error');
+}
 async function readValue(key) {
-  try {
-    if (globalThis.db && typeof globalThis.db.get === 'function') { const value = await globalThis.db.get(key); state.storageMode = 'db'; $('storageModeText').textContent = 'Espace privé de ton compte Artifact.'; $('storageBanner').classList.add('hidden'); return value; }
-  } catch (error) { useLocalStorage(); }
-  try { const raw = localStorage.getItem(APP_KEY + '/' + key); state.storageMode = 'local'; $('storageModeText').textContent = 'Sur cet appareil (stockage privé indisponible).'; return raw ? JSON.parse(raw) : null; }
-  catch (error) { useLocalStorage(); showNotice('Je ne peux pas lire les données enregistrées. Vérifie les réglages de stockage de ton navigateur.', 'error'); return null; }
+  if (state.storageMode === 'db') {
+    try { const snap = await dbCall(() => dbRef(key).get()); return snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null; }
+    catch (error) {
+      if (error && DB_REFUSED.includes(error.code)) { switchToLocal('L’espace privé n’est pas accessible dans cet affichage.'); return localGet(key); }
+      throw new AppError('db_read', 'Je n’ai pas pu lire tes données. Vérifie ta connexion puis réessaie.');
+    }
+  }
+  return localGet(key);
+}
+const writeQueues = new Map();
+function queued(key, fn) { const next = (writeQueues.get(key) || Promise.resolve()).catch(() => {}).then(fn); writeQueues.set(key, next); return next; }
+function checkSize(value) {
+  const bytes = new TextEncoder().encode(JSON.stringify(value)).length;
+  if (bytes > MAX_DOC_BYTES) throw new AppError('too_large', 'Ce contenu est trop long pour être enregistré (' + Math.round(bytes / 1024) + ' Ko, limite 240 Ko). Divise le cours en deux.');
 }
 async function writeValue(key, value) {
-  try {
-    if (globalThis.db && typeof globalThis.db.set === 'function') { await globalThis.db.set(key, value); state.storageMode = 'db'; $('storageModeText').textContent = 'Espace privé de ton compte Artifact.'; $('storageBanner').classList.add('hidden'); return; }
-    useLocalStorage();
-  } catch (error) { useLocalStorage(); }
-  try { localStorage.setItem(APP_KEY + '/' + key, JSON.stringify(value)); }
-  catch (error) { throw new Error('Je ne peux pas enregistrer tes données. Libère de l’espace ou vérifie les réglages du navigateur.'); }
+  checkSize(value);
+  return queued(key, async () => {
+    if (state.storageMode === 'db') {
+      try { await dbCall(() => dbRef(key).set(value)); return; }
+      catch (error) {
+        if (error && error.code === 'quota_exceeded') throw new AppError('quota', 'L’espace de stockage de cet Artifact est plein. Supprime d’anciens cours puis réessaie.');
+        if (error && DB_REFUSED.includes(error.code)) { switchToLocal('L’espace privé a refusé l’écriture (accès en lecture seule).'); localSet(key, value); return; }
+        throw new AppError('db_write', 'Je n’ai pas pu enregistrer. Vérifie ta connexion puis réessaie.');
+      }
+    }
+    localSet(key, value);
+  });
 }
 async function deleteValue(key) {
-  try { if (globalThis.db && typeof globalThis.db.delete === 'function') { await globalThis.db.delete(key); return; } if (globalThis.db && typeof globalThis.db.remove === 'function') { await globalThis.db.remove(key); return; } }
-  catch (error) { useLocalStorage(); }
-  try { localStorage.removeItem(APP_KEY + '/' + key); } catch (error) { throw new Error('Je ne peux pas effacer ces données dans le navigateur.'); }
+  return queued(key, async () => {
+    if (state.storageMode === 'db') {
+      try { await dbCall(() => dbRef(key).delete()); return; }
+      catch (error) {
+        if (error && DB_REFUSED.includes(error.code)) { switchToLocal('L’espace privé a refusé la suppression.'); localDel(key); return; }
+        throw new AppError('db_write', 'Je n’ai pas pu effacer ces données. Vérifie ta connexion puis réessaie.');
+      }
+    }
+    localDel(key);
+  });
 }
-async function saveProfiles() { await writeValue(profileKey('profiles'), state.profiles); }
-async function saveActiveData() {
-  if (!state.activeProfileId) return;
-  const data = { courses: state.courses, preferredCount: state.preferredCount, preferredDifficulty: state.preferredDifficulty, theme: state.theme };
-  await writeValue(profileKey(state.activeProfileId), data);
+function profilePayload() {
+  return { courses: state.courses.map(c => ({ id: c.id, name: c.name, subject: c.subject, color: c.color, createdAt: c.createdAt, history: (c.history || []).slice(-HISTORY_CAP), bestScore: c.bestScore || 0 })), preferredCount: state.preferredCount, preferredDifficulty: state.preferredDifficulty, theme: state.theme };
 }
+async function saveProfiles() { await writeValue(profilesKey(), { profiles: state.profiles }); }
+async function saveActiveData() { if (!state.activeProfileId) return; await writeValue(profileKey(state.activeProfileId), profilePayload()); }
+async function saveCourseText(course) { await writeValue(courseKey(course.id), { text: course.text }); }
 
 function updateProfileUI() {
   const profile = state.profiles.find(item => item.id === state.activeProfileId);
@@ -163,11 +293,16 @@ function renderProfileChoices() {
   });
 }
 async function selectProfile(id) {
-  state.activeProfileId = id;
   const profile = state.profiles.find(item => item.id === id);
   if (!profile) return;
-  const data = await readValue(profileKey(id));
-  state.courses = data?.courses || [];
+  let data, texts;
+  try {
+    data = await readValue(profileKey(id));
+    const metas = Array.isArray(data?.courses) ? data.courses : [];
+    texts = await Promise.all(metas.map(meta => readValue(courseKey(meta.id)).catch(() => null)));
+    state.courses = metas.map((meta, i) => ({ ...meta, text: typeof texts[i]?.text === 'string' ? texts[i].text : '' }));
+  } catch (error) { showNotice(error.message || 'Je n’ai pas pu charger ce profil.', 'error'); return; }
+  state.activeProfileId = id;
   state.preferredCount = data?.preferredCount || 10;
   state.preferredDifficulty = data?.preferredDifficulty || 'moyen';
   setTheme(data?.theme || 'auto');
@@ -192,18 +327,18 @@ function renderCourses() {
   state.courses.forEach((course, index) => {
     const card = document.createElement('article'); card.className = 'course-card'; card.style.setProperty('--course-color', course.color || SUBJECT_COLORS[index % SUBJECT_COLORS.length]);
     const title = document.createElement('h2'); title.textContent = course.name;
-    const meta = document.createElement('p'); meta.className = 'course-meta'; meta.textContent = course.subject + ' · ' + (course.history?.length || 0) + ' révision(s)';
+    const meta = document.createElement('p'); meta.className = 'course-meta'; meta.textContent = course.subject + ' · ' + (course.history?.length || 0) + ' révision(s)' + (course.text ? '' : ' · texte introuvable');
     const progress = document.createElement('div'); progress.className = 'progress-track'; progress.setAttribute('aria-label','Progression'); const fill = document.createElement('span'); fill.style.width = (course.bestScore || 0) + '%'; progress.append(fill);
     const positive = document.createElement('p'); positive.className = 'muted'; positive.textContent = course.history?.length ? 'Tu as déjà révisé ce cours. Chaque essai t’aide à progresser !' : 'Prêt pour une première révision.';
     const actions = document.createElement('div'); actions.className = 'card-actions';
-    const revise = document.createElement('button'); revise.className = 'button primary'; revise.textContent = 'Réviser'; revise.disabled = !aiAvailable(); revise.addEventListener('click', () => prepareQuiz(course.id));
+    const revise = document.createElement('button'); revise.className = 'button primary'; revise.textContent = 'Réviser'; revise.disabled = !aiAvailable() || !course.text; revise.addEventListener('click', () => prepareQuiz(course.id));
     const details = document.createElement('button'); details.className = 'button'; details.textContent = 'Détails'; details.addEventListener('click', () => openCourse(course.id));
     actions.append(revise,details); card.append(title,meta,progress,positive,actions); list.append(card);
   });
 }
 function showAddCourse() {
   if (!aiAvailable()) return showNotice('La lecture des cours nécessite l’IA de l’Artifact Claude. Aucune photo n’a été envoyée.', 'error');
-  fileItems = []; extractedPages = []; $('privacyAck').checked = false; $('courseName').value = ''; $('subject').value = ''; $('otherSubject').value = ''; $('fileInput').value = ''; renderFileList(); showWizardStep(1); showScreen('addScreen');
+  clearFiles(); $('privacyAck').checked = false; $('courseName').value = ''; $('subject').value = ''; $('otherSubject').value = ''; $('fileInput').value = ''; $('cameraInput').value = ''; refreshAiBanner(); renderFileList(); showWizardStep(1); showScreen('addScreen');
 }
 $('addCourseButton').addEventListener('click', showAddCourse); $('emptyAddButton').addEventListener('click', showAddCourse);
 function showWizardStep(step) { document.querySelectorAll('.wizard-page').forEach(section => section.classList.toggle('hidden', Number(section.dataset.step) !== step)); document.querySelectorAll('[data-step-label]').forEach(label => label.classList.toggle('current', Number(label.dataset.stepLabel) === step)); }
@@ -220,10 +355,13 @@ function renderFileList() {
   });
 }
 function moveFile(index, delta) { const other=index+delta; if(other<0||other>=fileItems.length)return; [fileItems[index],fileItems[other]]=[fileItems[other],fileItems[index]]; renderFileList(); }
+function clearFiles() { fileItems = []; extractedPages = []; }
+function canvasToJpeg(canvas) { return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('encode')), 'image/jpeg', .8)); }
 async function compressImage(file) {
-  const bitmap=await createImageBitmap(file); const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)); const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return canvas.toDataURL('image/jpeg',.8);
+  const bitmap=await createImageBitmap(file); const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)); const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  const blob=await canvasToJpeg(canvas); const preview=canvas.toDataURL('image/jpeg',.5); canvas.width=canvas.height=0; return {blob,preview};
 }
-$('fileInput').addEventListener('change', async event => {
+async function handleFiles(event) {
   const incoming=Array.from(event.target.files||[]);let imageCount=fileItems.filter(item=>item.kind==='image').length+incoming.filter(file=>file.type.startsWith('image/')).length;
   if(imageCount>12){showNotice('Tu peux ajouter au maximum 12 photos.', 'error');event.target.value='';return;}
   for(const file of incoming){
@@ -232,12 +370,15 @@ $('fileInput').addEventListener('change', async event => {
       if(fileItems.some(item=>item.kind==='pdf')||incoming.filter(f=>f.type==='application/pdf').length>1){showNotice('Ajoute un seul PDF par cours.', 'error');continue;}
       fileItems.push({kind:'pdf',file,preview:null});
     } else if(file.type.startsWith('image/')) {
-      try{const data=await compressImage(file);fileItems.push({kind:'image',file,data,preview:data});}catch(error){showNotice('Je n’arrive pas à lire cette photo. Essaie une autre image.', 'error');}
+      if(!imagesAvailable()){showNotice('La lecture de photos n’est pas possible dans cet affichage. Aucune photo n’a été envoyée.', 'error');continue;}
+      try{const {blob,preview}=await compressImage(file);fileItems.push({kind:'image',file,blob,preview});}catch(error){showNotice('Je n’arrive pas à lire cette photo. Essaie une autre image (JPEG ou PNG).', 'error');}
     }
   }
   if(fileItems.filter(item=>item.kind==='image').length>12) fileItems=fileItems.filter(item=>item.kind!=='image').concat(fileItems.filter(item=>item.kind==='image').slice(0,12));
   renderFileList();event.target.value='';
-});
+}
+$('fileInput').addEventListener('change', handleFiles);
+$('cameraInput').addEventListener('change', handleFiles);
 $('privacyAck').addEventListener('change',renderFileList);
 $('toCourseInfo').addEventListener('click',()=>{if(!$('privacyAck').checked)return showNotice('Confirme d’abord l’avertissement pour les parents.', 'error');showWizardStep(2);});
 $('subject').addEventListener('change',()=> $('otherSubjectField').classList.toggle('hidden',$('subject').value!=='Autre'));
@@ -247,64 +388,86 @@ $('startReading').addEventListener('click',async()=>{
   if(!name||!subject)return showNotice('Ajoute un nom et une matière avant de continuer.', 'error');
   showWizardStep(3);cancelReadingRequested=false;extractedPages=[];await extractPages(name,subject);
 });
-$('cancelReading').addEventListener('click',()=>{cancelReadingRequested=true;$('readingProgress').textContent='Annulation en cours…';});
-$('backToRead').addEventListener('click',()=>showWizardStep(3));
+$('cancelReading').addEventListener('click',()=>{cancelReadingRequested=true;if(readingCtl)readingCtl.abort();$('readingProgress').textContent='Annulation en cours…';});
+$('backToRead').addEventListener('click',()=>showWizardStep(2));
 
+function loadScript(src) { return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(new Error('pdf_library'));document.head.append(script);}); }
 async function loadPdfJs() {
-  if(globalThis.pdfjsLib)return globalThis.pdfjsLib;
-  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('pdf_library'));document.head.append(script);});
-  globalThis.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return globalThis.pdfjsLib;
+  if(!globalThis.pdfjsLib)await loadScript(PDFJS_BASE+'pdf.min.js');
+  // Le worker est chargé comme script : pdf.js détecte globalThis.pdfjsWorker et travaille dans le thread
+  // principal, car un Worker hébergé sur un autre domaine est refusé dans le cadre de l’Artifact.
+  if(!globalThis.pdfjsWorker)await loadScript(PDFJS_BASE+'pdf.worker.min.js');
+  if(!globalThis.pdfjsLib)throw new Error('pdf_library');
+  globalThis.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_BASE+'pdf.worker.min.js';return globalThis.pdfjsLib;
 }
 async function readPdf(file) {
-  const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+  const pdfjs=await loadPdfJs();const pdf=await pdfjs.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
   if(pdf.numPages>20)throw new Error('pdf_pages');const pages=[];
   for(let n=1;n<=pdf.numPages;n++){
     const page=await pdf.getPage(n);const content=await page.getTextContent();const text=content.items.map(item=>item.str).join(' ').replace(/\s+/g,' ').trim();
     if(text.length>20){pages.push({text,readability:'ok',problem:null,source:'PDF'});continue;}
-    const viewport=page.getViewport({scale:1.5});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const scale=Math.min(1,1600/Math.max(canvas.width,canvas.height));const out=document.createElement('canvas');out.width=Math.round(canvas.width*scale);out.height=Math.round(canvas.height*scale);out.getContext('2d').drawImage(canvas,0,0,out.width,out.height);pages.push({image:out.toDataURL('image/jpeg',.8),text:'',readability:'pending',problem:null,source:'PDF page '+n});
+    const viewport=page.getViewport({scale:1.5});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const scale=Math.min(1,1600/Math.max(canvas.width,canvas.height));const out=document.createElement('canvas');out.width=Math.round(canvas.width*scale);out.height=Math.round(canvas.height*scale);out.getContext('2d').drawImage(canvas,0,0,out.width,out.height);const blob=await canvasToJpeg(out);canvas.width=canvas.height=out.width=out.height=0;pages.push({image:blob,text:'',readability:'pending',problem:null,source:'PDF page '+n});
   }
   return pages;
 }
-function extractJson(response) {
-  const text=typeof response==='string'?response:(response?.text??response?.content??'');
-  if(typeof text!=='string')throw new Error('ai_format');
-  try{return JSON.parse(text);}catch(error){throw new Error('ai_json');}
+function checkImagesBeforeSend(blobs) {
+  const lim=RT.limits&&RT.limits.images;
+  if(!lim)throw new AppError('images_unavailable','Cet affichage ne peut pas envoyer d’images à Claude. Utilise un PDF contenant du texte.');
+  if(blobs.length>lim.maxCount)throw new AppError('image_rejected','Trop d’images pour un seul envoi (maximum '+lim.maxCount+').');
+  for(const blob of blobs){
+    if(!(blob instanceof Blob))throw new AppError('image_rejected','Image invalide.');
+    if(!lim.mediaTypes.includes(blob.type))throw new AppError('image_rejected','Format d’image non accepté ('+(blob.type||'inconnu')+').');
+    if(blob.size>lim.maxInputBytes)throw new AppError('image_rejected','Image trop lourde ('+(blob.size/1048576).toFixed(1)+' Mo, maximum '+(lim.maxInputBytes/1048576).toFixed(1)+' Mo).');
+  }
 }
-async function askSample(prompt, task, images) {
-  if(!aiAvailable())throw new Error('ai_missing');
-  try { return extractJson(await globalThis.sample(prompt,{model:MODEL_BY_TASK[task],images:images||[]})); }
-  catch(error) { if(error instanceof Error && ['ai_json','ai_format'].includes(error.message))throw error; throw new Error(mapAiError(error)); }
+async function askSample(prompt, task, images, signal) {
+  if(!aiAvailable())throw new AppError('ai_missing','L’assistant IA n’est pas disponible ici.');
+  const options={cache:false};
+  if(RT.quick)options.modelTier='quick';
+  if(signal)options.signal=signal;
+  if(images&&images.length){checkImagesBeforeSend(images);options.images=images;}
+  try { return await RT.sample.json(prompt,options); }
+  catch(error) { throw mapAiError(error); }
 }
 function mapAiError(error) {
-  const code=error?.code||error?.name||'';
-  if(code==='rate_limit'||code==='overloaded')return 'L’assistant est très occupé. Attends un peu puis réessaie.';
-  if(code==='not_granted'||code==='permission_denied')return 'L’IA n’est pas autorisée pour cet Artifact. Vérifie les capacités activées.';
-  if(code==='network'||code==='TypeError')return 'La connexion a été interrompue. Vérifie Internet puis réessaie.';
-  if(code==='aborted'||code==='AbortError')return 'La lecture a été annulée.';
-  return 'Je n’ai pas pu terminer cette étape. Vérifie ta connexion ou essaie avec une page plus nette.';
+  const code=error&&error.code;
+  switch(code){
+    case 'cancelled': return new AppError('aborted','La lecture a été annulée.');
+    case 'invalid_json': return new AppError('ai_json','ai_json');
+    case 'not_granted': case 'sampling_disabled': case 'not_declared': case 'capability_disabled': case 'capability_removed':
+      RT.aiBlocked=true; refreshAiBanner(); renderCourses(); return new AppError(code,'L’IA n’est pas autorisée pour cet Artifact sur ce compte. Lecture et création d’exercices désactivées.');
+    case 'images_unavailable': RT.limits={...RT.limits,images:undefined}; refreshAiBanner(); return new AppError(code,'Cet affichage ne peut pas envoyer d’images à Claude. Utilise un PDF contenant du texte.');
+    case 'image_rejected': return new AppError(code,'Cette image a été refusée (format, taille ou fichier illisible). Essaie une autre photo.');
+    case 'rate_limited': return new AppError(code,error.reason==='usage_limit'?'Ta limite d’utilisation de Claude est atteinte. Réessaie plus tard.':'L’assistant est très occupé. Attends un peu puis réessaie.');
+    case 'session_expired': return new AppError(code,'Ta session Claude a expiré. Reconnecte-toi puis réessaie.');
+    case 'refused': return new AppError(code,'Claude n’a pas traité ce contenu. Essaie avec une autre page.');
+    case 'prompt_too_large': return new AppError(code,'Ce cours est trop long pour être envoyé en une fois. Divise-le en plusieurs cours.');
+    case 'empty_completion': return new AppError(code,'Claude n’a rien renvoyé. Essaie une page plus nette ou un cours plus court.');
+    default: return error instanceof AppError?error:new AppError('upstream_error','Je n’ai pas pu terminer cette étape. Vérifie ta connexion puis réessaie.');
+  }
 }
-async function extractImage(data, pageNumber, courseName) {
+async function extractImage(blob, pageNumber, courseName, signal) {
   const prompt='Transcris fidèlement cette page de cours en français. Ne complète jamais une information manquante. Les passages illisibles doivent être écrits [illisible]. Décris tout schéma, graphique, carte, tableau ou frise utile. Réponds uniquement en JSON strict selon ce schéma : {"lisibilite":"ok|partielle|illisible","probleme":string|null,"texte":string,"elements_visuels":[{"type":"schema|graphique|carte|tableau|frise|autre","description":string}]}. Cours : '+courseName+'. Page '+pageNumber+'.';
-  const result=await askSample(prompt,'extraction',[data]);
+  const result=await askSample(prompt,'extraction',[blob],signal);
   if(!result||!['ok','partielle','illisible'].includes(result.lisibilite)||!(result.probleme===null||typeof result.probleme==='string')||typeof result.texte!=='string'||!Array.isArray(result.elements_visuels))throw new Error('ai_json');
   const visuals=result.elements_visuels.map(item=>{if(!item||typeof item.type!=='string'||typeof item.description!=='string')throw new Error('ai_json');return '['+item.type+'] '+item.description;});
   return {text:[result.texte,...visuals].filter(Boolean).join('\n\n'),readability:result.lisibilite,problem:result.probleme,source:'Photo / scan'};
 }
 async function extractPages(courseName) {
-  const pages=[];let total=fileItems.length;
+  const pages=[];let total=fileItems.length;readingCtl=new AbortController();const signal=readingCtl.signal;
   try{
     for(let i=0;i<fileItems.length;i++){
       if(cancelReadingRequested)throw new Error('aborted');const item=fileItems[i];
       if(item.kind==='image'){
         $('readingProgress').textContent='Lecture de la page '+(i+1)+' sur '+total+'…';
-        const page=await extractImage(item.data,i+1,courseName);pages.push(page);
+        const page=await extractImage(item.blob,i+1,courseName,signal);pages.push(page);
       } else {
         $('readingProgress').textContent='Ouverture du PDF…';const pdfPages=await readPdf(item.file);total=fileItems.length-1+pdfPages.length;
-        for(const pdfPage of pdfPages){if(cancelReadingRequested)throw new Error('aborted');if(pdfPage.image){$('readingProgress').textContent='Lecture de la page PDF '+(pages.length+1)+' sur '+total+'…';const extracted=await extractImage(pdfPage.image,pages.length+1,courseName);pages.push(extracted);}else pages.push(pdfPage);}
+        for(const pdfPage of pdfPages){if(cancelReadingRequested)throw new Error('aborted');if(pdfPage.image){$('readingProgress').textContent='Lecture de la page PDF '+(pages.length+1)+' sur '+total+'…';const extracted=await extractImage(pdfPage.image,pages.length+1,courseName,signal);pdfPage.image=null;pages.push(extracted);}else pages.push(pdfPage);}
       }
     }
-    if(cancelReadingRequested)throw new Error('aborted');extractedPages=pages;renderPageEdits();showWizardStep(4);
-  }catch(error){if(error.message==='aborted'){showNotice('Lecture annulée. Aucune donnée n’a été enregistrée.');showScreen('homeScreen');return;}showNotice(error.message==='pdf_pages'?'Ce PDF dépasse la limite de 20 pages.':error.message==='pdf_library'?'Je ne peux pas ouvrir le lecteur PDF. Vérifie ta connexion Internet.':error.message==='ai_json'?'La lecture de cette page n’a pas donné un résultat fiable. Essaie une photo plus nette.':error.message||'La lecture a échoué.', 'error');showScreen('homeScreen');}
+    if(cancelReadingRequested)throw new Error('aborted');extractedPages=pages;fileItems.forEach(item=>{item.blob=null;});renderPageEdits();showWizardStep(4);
+  }catch(error){readingCtl=null;if(error.message==='aborted'||error.code==='aborted'){clearFiles();showNotice('Lecture annulée. Aucune donnée n’a été enregistrée.');showScreen('homeScreen');return;}showNotice(error.message==='pdf_pages'?'Ce PDF dépasse la limite de 20 pages.':error.message==='pdf_library'?'Je ne peux pas ouvrir le lecteur PDF. Vérifie ta connexion Internet.':error.message==='ai_json'?'La lecture de cette page n’a pas donné un résultat fiable. Essaie une photo plus nette.':error.message||'La lecture a échoué.', 'error');showWizardStep(2);}
 }
 function renderPageEdits() {
   const area=$('pageEdits');area.replaceChildren();let blocked=false;
@@ -321,19 +484,19 @@ function updateUnreadable(){const blocked=extractedPages.some(page=>!page.text.t
 $('saveCourse').addEventListener('click',async()=>{
   if(extractedPages.some(page=>!page.text.trim()||page.readability==='illisible'))return showNotice('Corrige ou reprends chaque page illisible avant d’enregistrer.', 'error');
   const subject=$('subject').value==='Autre'?$('otherSubject').value.trim():$('subject').value;
-  const course={id:createId(),name:$('courseName').value.trim(),subject,text:extractedPages.map((page,i)=>'Page '+(i+1)+'\n'+page.text.trim()).join('\n\n'),pages:extractedPages.map(page=>page.text.trim()),color:SUBJECT_COLORS[state.courses.length%SUBJECT_COLORS.length],createdAt:Date.now(),history:[],bestScore:0};
-  try{state.courses.push(course);await saveActiveData();renderCourses();showScreen('homeScreen');showNotice('Ton cours est enregistré. Les photos ne sont pas conservées.','success');fileItems=[];extractedPages=[];}catch(error){state.courses=state.courses.filter(item=>item.id!==course.id);showNotice(error.message,'error');}
+  const course={id:createId(),name:$('courseName').value.trim(),subject,text:extractedPages.map((page,i)=>'Page '+(i+1)+'\n'+page.text.trim()).join('\n\n'),color:SUBJECT_COLORS[state.courses.length%SUBJECT_COLORS.length],createdAt:Date.now(),history:[],bestScore:0};
+  try{await saveCourseText(course);state.courses.push(course);await saveActiveData();renderCourses();showScreen('homeScreen');showNotice('Ton cours est enregistré. Les photos ne sont pas conservées.','success');clearFiles();}catch(error){state.courses=state.courses.filter(item=>item.id!==course.id);showNotice(error.message,'error');}
 });
 
 function openCourse(id) {
   const course=state.courses.find(item=>item.id===id);if(!course)return;activeCourseId=id;$('courseDialogTitle').textContent=course.name+' · '+course.subject;const content=$('courseDialogContent');content.replaceChildren();
   const summary=document.createElement('p');summary.textContent=course.history?.length?'Tu as fait '+course.history.length+' révision(s). Meilleur résultat : '+course.bestScore+'%.':'Pas encore de révision — tu peux commencer quand tu veux.';content.append(summary);
   const bars=document.createElement('div');bars.className='progress-bars';bars.setAttribute('aria-label','Historique des résultats');(course.history||[]).slice(-8).forEach(item=>{const bar=document.createElement('span');bar.style.height=Math.max(8,item.score)+'%';bar.title='Résultat '+item.score+'%';bars.append(bar);});content.append(bars);
-  const details=document.createElement('details');const summary2=document.createElement('summary');summary2.textContent='Relire et corriger le texte du cours';const text=document.createElement('textarea');text.className='field';text.value=course.text;text.setAttribute('aria-label','Texte du cours');text.addEventListener('change',async()=>{course.text=text.value;course.pages=[text.value];try{await saveActiveData();showNotice('Texte du cours mis à jour.','success');}catch(error){showNotice(error.message,'error');}});details.append(summary2,text);content.append(details);dialogs.course.showModal();
+  const details=document.createElement('details');const summary2=document.createElement('summary');summary2.textContent='Relire et corriger le texte du cours';const text=document.createElement('textarea');text.className='field';text.value=course.text;text.setAttribute('aria-label','Texte du cours');text.addEventListener('change',async()=>{const previous=course.text;course.text=text.value;try{await saveCourseText(course);showNotice('Texte du cours mis à jour.','success');renderCourses();}catch(error){course.text=previous;text.value=previous;showNotice(error.message,'error');}});details.append(summary2,text);content.append(details);dialogs.course.showModal();
 }
 $('closeCourseDialog').addEventListener('click',()=>dialogs.course.close());
 $('dialogRevise').addEventListener('click',()=>{const id=activeCourseId;dialogs.course.close();prepareQuiz(id);});
-$('deleteCourse').addEventListener('click',async()=>{const course=state.courses.find(item=>item.id===activeCourseId);if(!course||!confirm('Supprimer le cours « '+course.name+' » et son historique ?'))return;state.courses=state.courses.filter(item=>item.id!==activeCourseId);try{await saveActiveData();dialogs.course.close();renderCourses();showNotice('Cours supprimé.','success');}catch(error){showNotice(error.message,'error');}});
+$('deleteCourse').addEventListener('click',async()=>{const course=state.courses.find(item=>item.id===activeCourseId);if(!course||!(await askConfirm('Supprimer le cours « '+course.name+' » et son historique ?','Supprimer')))return;const before=state.courses;state.courses=state.courses.filter(item=>item.id!==course.id);try{await saveActiveData();await deleteValue(courseKey(course.id));dialogs.course.close();renderCourses();showNotice('Cours supprimé.','success');}catch(error){state.courses=before;showNotice(error.message,'error');}});
 
 function normalize(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function validVisual(visual){if(visual===null||visual===undefined)return true;if(!visual||typeof visual!=='object')return false;const allowed=['fonction','frise','figure','diagramme','droite_graduee','tableau'];if(!allowed.includes(visual.type))return false;
@@ -358,12 +521,12 @@ function shuffle(array){const result=[...array];for(let i=result.length-1;i>0;i-
 function promptForQuestions(course,count,difficulty,level,existing){return 'Crée '+count+' questions de révision fondées UNIQUEMENT sur le texte ci-dessous. Niveau '+level+', difficulté '+difficulty+'. Évite les doublons avec ces questions : '+existing+'. Chaque question doit avoir type, consigne, difficulte, source:{extrait}, explication, visuel:null (ou visuel structuré uniquement si toutes les données sont dans le texte). Types et champs : qcm avec propositions[4], bonne_reponse (index 0-3), distracteurs plausibles; vrai_faux avec affirmation, reponse booléenne et correction si faux; trous avec texte contenant {{1}}, trous:[{n,reponses_acceptees:[]}], banque_de_mots; association avec paires:[{gauche,droite}] de 3 à 6; ouverte avec reponse_attendue et elements_cles; flashcard avec recto et verso. Pour chaque source.extrait, copie une citation exacte du cours. Réponds uniquement en JSON strict sous forme {"questions":[...]}. Cours:\n'+course.text;}
 async function generateValidated(course,count,difficulty){
   const profile=state.profiles.find(item=>item.id===state.activeProfileId);let valid=[];let attempt=0;
-  while(attempt<2){const needed=count-valid.length;if(needed<=0)break;const batchSize=Math.min(10,needed);const prompt=promptForQuestions(course,batchSize,difficulty,profile.level,valid.map(q=>q.consigne));const response=await askSample(prompt,'generation',[]);if(!response||!Array.isArray(response.questions))throw new Error('ai_json');
+  while(attempt<2){const needed=count-valid.length;if(needed<=0)break;const batchSize=Math.min(10,needed);const prompt=promptForQuestions(course,batchSize,difficulty,profile.level,valid.map(q=>q.consigne));const response=await askSample(prompt,'generation',[]);if(!response||!Array.isArray(response.questions))throw new AppError('ai_json','ai_json');
     response.questions.forEach(question=>{if(validQuestion(question,course,profile.level)){if(question.type==='qcm'){const correct=question.propositions[question.bonne_reponse];question.propositions=shuffle(question.propositions);question.bonne_reponse=question.propositions.indexOf(correct);}if(question.type==='association')question.paires=shuffle(question.paires);if(question.type==='trous'&&Array.isArray(question.banque_de_mots))question.banque_de_mots=shuffle(question.banque_de_mots);valid.push(question);}});attempt++;
   }
-  if(valid.length<count/2)throw new Error('generation_invalid');return valid.slice(0,count);
+  if(valid.length<count/2)throw new AppError('generation_invalid','generation_invalid');return valid.slice(0,count);
 }
-function prepareQuiz(id){if(!aiAvailable())return showNotice('La création de questions nécessite l’IA Artifact.','error');const course=state.courses.find(item=>item.id===id);if(!course)return;state.selectedCourseId=id;$('selectedCourseLabel').textContent=course.name+' · '+course.subject;$('questionCount').value=state.preferredCount;$('difficulty').value=state.preferredDifficulty;showScreen('quizSetupScreen');}
+function prepareQuiz(id){if(!aiAvailable())return showNotice('La création de questions nécessite l’IA Artifact.','error');const course=state.courses.find(item=>item.id===id);if(!course)return;if(!course.text)return showNotice('Le texte de ce cours est introuvable. Ouvre « Détails » pour le corriger.','error');state.selectedCourseId=id;$('selectedCourseLabel').textContent=course.name+' · '+course.subject;$('questionCount').value=state.preferredCount;$('difficulty').value=state.preferredDifficulty;showScreen('quizSetupScreen');}
 $('generateButton').addEventListener('click',async()=>{
   const course=state.courses.find(item=>item.id===state.selectedCourseId);if(!course)return;state.preferredCount=Number($('questionCount').value);state.preferredDifficulty=$('difficulty').value;try{await saveActiveData();}catch(error){showNotice(error.message,'error');return;}
   $('quizCourseLabel').textContent=course.name;$('quizLoading').classList.remove('hidden');$('quizBody').classList.add('hidden');showScreen('quizScreen');$('quizLoading').textContent='Je prépare tes questions à partir de ton cours. Cela peut prendre un petit moment…';
@@ -386,7 +549,7 @@ function renderQuestion(){const q=state.questions[state.questionIndex];if(!q)ret
   else if(q.type==='ouverte'){const textarea=document.createElement('textarea');textarea.className='text-entry';textarea.rows=4;textarea.setAttribute('aria-label','Ta réponse');$('answerArea').append(textarea);}
   else if(q.type==='flashcard'){const card=document.createElement('div');card.className='flashcard';card.textContent=q.recto;$('answerArea').append(card);const reveal=document.createElement('button');reveal.type='button';reveal.className='button';reveal.textContent='Voir la réponse';const ratings=document.createElement('div');ratings.className='row hidden';['Je savais','À revoir'].forEach((label,index)=>{const button=document.createElement('button');button.type='button';button.className='button';button.textContent=label;button.addEventListener('click',()=>finishAnswer(q,index===0,index===0,label));ratings.append(button);});reveal.addEventListener('click',()=>{card.textContent=q.verso;reveal.classList.add('hidden');ratings.classList.remove('hidden');});$('answerArea').append(reveal,ratings);$('submitAnswer').classList.add('hidden');}
 }
-function speak(text){try{if(globalThis.tts&&typeof globalThis.tts.speak==='function'){globalThis.tts.speak(text);return;}if('speechSynthesis'in window){const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fr-FR';speechSynthesis.speak(utterance);}}catch(error){showNotice('La lecture vocale n’est pas disponible sur cet appareil.');}}
+function speak(text){try{if('speechSynthesis'in window){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fr-FR';speechSynthesis.speak(utterance);}else showNotice('La lecture vocale n’est pas disponible sur cet appareil.');}catch(error){showNotice('La lecture vocale n’est pas disponible sur cet appareil.');}}
 async function gradeOpenAnswer(q,answer){const prompt='Évalue avec bienveillance cette réponse d’élève. Ne pénalise pas l’orthographe. Réponds uniquement en JSON strict: {"verdict":"correct|partiel|a_revoir","retour":"...","elements_manquants":[...]}. Question: '+q.consigne+' Réponse attendue: '+q.reponse_attendue+' Éléments clés: '+q.elements_cles.join(', ')+' Réponse de l’élève: '+answer;return askSample(prompt,'correction',[]);}
 function answerResult(q){const area=$('answerArea');if(q.type==='qcm'){const selected=area.querySelector('.selected');return selected?Number(selected.dataset.answer):null;}if(q.type==='vrai_faux'){const selected=area.querySelector('[data-value].selected');return selected?selected.dataset.value==='true':null;}if(q.type==='trous')return Array.from(area.querySelectorAll('input[data-blank]')).map(input=>({n:Number(input.dataset.blank),value:input.value.trim()}));if(q.type==='association')return Array.from(area.querySelectorAll('select[data-match]')).map(select=>({index:Number(select.dataset.match),value:select.value}));if(q.type==='ouverte')return area.querySelector('textarea')?.value.trim()||'';return null;}
 function gradeLocal(q,answer){if(q.type==='qcm')return answer===q.bonne_reponse;if(q.type==='vrai_faux')return answer===q.reponse;if(q.type==='trous')return answer.length===q.trous.length&&answer.every(item=>q.trous.find(blank=>blank.n===item.n)?.reponses_acceptees.some(value=>normalize(value)===normalize(item.value)));if(q.type==='association')return answer.length===q.paires.length&&answer.every(item=>q.paires[item.index]?.droite===item.value);return false;}
@@ -399,25 +562,52 @@ async function submitCurrentAnswer(){const q=state.questions[state.questionIndex
   }else{correct=gradeLocal(q,answer);feedback=correct?'Bien joué !':q.type==='qcm'?q.propositions[q.bonne_reponse]:q.type==='vrai_faux'?(q.reponse?'La bonne réponse est Vrai.':'La bonne réponse est Faux. '+q.correction):q.type==='trous'?q.trous.map(item=>item.reponses_acceptees[0]).join(' · '):q.paires.map(item=>item.gauche+' → '+item.droite).join(' · ');}
   finishAnswer(q,answer,correct,feedback);
 }
-function finishAnswer(q,answer,correct,feedback){const result={question:q,answer,correct};state.answers[state.questionIndex]=result;if(!correct&&q.type!=='flashcard')state.mistakes.push(result);const box=$('answerFeedback');box.textContent=(correct?'✅ ':'💡 ')+feedback+' Voir dans ton cours : « '+q.source.extrait+' »'+(q.explication?' '+q.explication:'');box.className='feedback '+(correct?'good':'bad');box.classList.remove('hidden');$('submitAnswer').classList.add('hidden');$('nextQuestion').classList.remove('hidden');$('answerArea').querySelectorAll('button,input,select,textarea').forEach(node=>{node.disabled=true;});}
+function finishAnswer(q,answer,correct,feedback){const result={question:q,answer,correct};state.answers[state.questionIndex]=result;if(!correct)state.mistakes.push(result);const box=$('answerFeedback');box.textContent=(correct?'✅ ':'💡 ')+feedback+' Voir dans ton cours : « '+q.source.extrait+' »'+(q.explication?' '+q.explication:'');box.className='feedback '+(correct?'good':'bad');box.classList.remove('hidden');$('submitAnswer').classList.add('hidden');$('nextQuestion').classList.remove('hidden');$('answerArea').querySelectorAll('button,input,select,textarea').forEach(node=>{node.disabled=true;});}
 $('submitAnswer').addEventListener('click',submitCurrentAnswer);
 $('nextQuestion').addEventListener('click',()=>{state.questionIndex++;if(state.questionIndex>=state.questions.length)showResults();else renderQuestion();});
-function showResults(){showScreen('resultsScreen');const scored=state.answers.filter(item=>item&&item.question.type!=='flashcard');const correct=scored.filter(item=>item.correct).length;const percent=scored.length?Math.round(correct/scored.length*100):0;$('resultsSummary').textContent='Tu as réussi '+correct+' question(s) sur '+scored.length+'. Continue, chaque révision aide ta mémoire !';const detail=$('resultDetails');detail.replaceChildren();if(state.mistakes.length){const heading=document.createElement('h2');heading.textContent='À revoir tranquillement';detail.append(heading);state.mistakes.forEach(item=>{const line=document.createElement('p');line.textContent=item.question.consigne+' — Réponse attendue : '+(item.question.type==='qcm'?item.question.propositions[item.question.bonne_reponse]:item.question.type==='ouverte'?item.question.reponse_attendue:item.question.explication);detail.append(line);});}else{const message=document.createElement('p');message.textContent='Aucune erreur à revoir cette fois. Bravo pour tes efforts !';detail.append(message);}
-  $('retryMistakes').classList.toggle('hidden',state.mistakes.length===0||state.retryMode);const course=state.courses.find(item=>item.id===state.selectedCourseId);if(course&&!state.retryMode){course.history=course.history||[];course.history.push({score:percent,date:Date.now()});course.bestScore=Math.max(course.bestScore||0,percent);saveActiveData().then(renderCourses).catch(error=>showNotice(error.message,'error'));}}
+function showResults(){showScreen('resultsScreen');const scored=state.answers.filter(item=>item&&item.question.type!=='flashcard');const correct=scored.filter(item=>item.correct).length;const percent=scored.length?Math.round(correct/scored.length*100):0;$('resultsSummary').textContent='Tu as réussi '+correct+' question(s) sur '+scored.length+'. Continue, chaque révision aide ta mémoire !';const detail=$('resultDetails');detail.replaceChildren();if(state.mistakes.length){const heading=document.createElement('h2');heading.textContent='À revoir tranquillement';detail.append(heading);state.mistakes.forEach(item=>{const line=document.createElement('p');line.textContent=item.question.consigne+' — Réponse attendue : '+(item.question.type==='qcm'?item.question.propositions[item.question.bonne_reponse]:item.question.type==='ouverte'?item.question.reponse_attendue:item.question.type==='flashcard'?item.question.verso:item.question.explication);detail.append(line);});}else{const message=document.createElement('p');message.textContent='Aucune erreur à revoir cette fois. Bravo pour tes efforts !';detail.append(message);}
+  $('retryMistakes').classList.toggle('hidden',state.mistakes.length===0||state.retryMode);const course=state.courses.find(item=>item.id===state.selectedCourseId);if(course&&!state.retryMode){course.history=course.history||[];course.history.push({score:percent,date:Date.now()});course.history=course.history.slice(-HISTORY_CAP);course.bestScore=Math.max(course.bestScore||0,percent);saveActiveData().then(renderCourses).catch(error=>showNotice(error.message,'error'));}}
 $('retryMistakes').addEventListener('click',()=>{state.questions=state.mistakes.map(item=>item.question);state.answers=[];state.mistakes=[];state.questionIndex=0;state.retryMode=true;showScreen('quizScreen');renderQuestion();});
 
 $('settingsButton').addEventListener('click',()=>{if(state.activeProfileId){const profile=state.profiles.find(item=>item.id===state.activeProfileId);$('settingsLevel').value=profile.level;}dialogs.settings.showModal();});
 $('closeSettings').addEventListener('click',()=>dialogs.settings.close());$('themeSelect').addEventListener('change',async()=>{setTheme($('themeSelect').value);try{await saveActiveData();}catch(error){showNotice(error.message,'error');}});
 $('settingsLevel').addEventListener('change',async()=>{const profile=state.profiles.find(item=>item.id===state.activeProfileId);if(!profile)return;profile.level=$('settingsLevel').value;updateProfileUI();try{await saveProfiles();await saveActiveData();}catch(error){showNotice(error.message,'error');}});
-$('clearProfileData').addEventListener('click',async()=>{if(!state.activeProfileId)return;if(!confirm('Effacer tous les cours et historiques de ce profil ?'))return;if(!confirm('Dernière confirmation : cette action est définitive pour ce profil. Continuer ?'))return;try{await deleteValue(profileKey(state.activeProfileId));state.courses=[];renderCourses();dialogs.settings.close();showNotice('Les données de ce profil ont été effacées.','success');}catch(error){showNotice(error.message,'error');}});
-function cancelAddFlow(){cancelReadingRequested=true;fileItems=[];extractedPages=[];$('fileInput').value='';showScreen('homeScreen');}
+// Suppression du profil actif : cours, historique, préférences, puis sa fiche — et rien d’autre.
+async function deleteActiveProfile(){
+  const id=state.activeProfileId;const profile=state.profiles.find(item=>item.id===id);if(!profile)return;
+  if(!(await askConfirm('Supprimer le profil « '+profile.name+' » ? Ses cours, son historique, ses préférences et sa fiche seront effacés. Les autres profils ne sont pas touchés.','Continuer')))return;
+  if(!(await askConfirm('Dernière confirmation : cette suppression est définitive.','Supprimer définitivement',profile.name)))return;
+  try{
+    let stored=null;try{stored=await readValue(profileKey(id));}catch(error){stored=null;}
+    const courseIds=new Set(state.courses.map(course=>course.id));
+    if(stored&&Array.isArray(stored.courses))stored.courses.forEach(course=>{if(course&&typeof course.id==='string')courseIds.add(course.id);});
+    for(const courseId of courseIds)await deleteValue(courseKey(courseId));
+    await deleteValue(profileKey(id));
+    // Relit la liste stockée juste avant d’écrire, pour ne jamais écraser un profil ajouté ailleurs ; filtre par identifiant, jamais par pseudo.
+    let fresh=null;try{fresh=await readValue(profilesKey());}catch(error){fresh=null;}
+    const base=Array.isArray(fresh?.profiles)?fresh.profiles:state.profiles;
+    const remaining=base.filter(item=>item&&item.id!==id);
+    if(base.length-remaining.length>1)throw new AppError('guard','Suppression interrompue : identifiant de profil en double.');
+    await writeValue(profilesKey(),{profiles:remaining});
+    state.profiles=remaining;state.activeProfileId=null;state.courses=[];state.selectedCourseId=null;state.preferredCount=10;state.preferredDifficulty='moyen';
+    setTheme('auto');updateProfileUI();renderCourses();dialogs.settings.close();showScreen('homeScreen');
+    showNotice('Le profil « '+profile.name+' » et toutes ses données ont été supprimés.','success');
+    openProfileChooser();$('closeProfile').classList.add('hidden');
+  }catch(error){showNotice(error.message||'La suppression n’a pas abouti. Réessaie.','error');}
+}
+$('clearProfileData').addEventListener('click',deleteActiveProfile);
+// Sans profil actif, le choix d’un profil est obligatoire (Échap ne ferme pas la fenêtre).
+dialogs.profile.addEventListener('cancel',event=>{if(!state.activeProfileId)event.preventDefault();});
+function cancelAddFlow(){cancelReadingRequested=true;if(readingCtl)readingCtl.abort();clearFiles();$('fileInput').value='';$('cameraInput').value='';showScreen('homeScreen');}
 document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',cancelAddFlow));
 
 async function initialize(){
-  $('aiBanner').classList.toggle('hidden',aiAvailable());
-  try{state.profiles=(await readValue(profileKey('profiles')))||[];}catch(error){state.profiles=[];}
-  if(state.profiles.length){renderProfileChoices();$('closeProfile').classList.remove('hidden');dialogs.profile.showModal();}else openProfileChooser();
   setTheme('auto');
+  await initRuntime();
+  await decideStorage();
+  refreshAiBanner();
+  try{state.profiles=(await readValue(profilesKey()))?.profiles||[];}catch(error){state.profiles=[];showNotice(error.message||'Je n’ai pas pu lire les profils enregistrés.','error');}
+  if(state.profiles.length){renderProfileChoices();$('closeProfile').classList.remove('hidden');dialogs.profile.showModal();}else openProfileChooser();
 }
 initialize();
 </script>
