@@ -95,6 +95,7 @@ let cancelReadingRequested = false;
 let activeCourseId = null;
 
 const $ = id => document.getElementById(id);
+function createId() { const cryptoObject = globalThis.crypto; return cryptoObject && typeof cryptoObject.randomUUID === 'function' ? cryptoObject.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2); }
 const dialogs = { profile: $('profileDialog'), settings: $('settingsDialog'), course: $('courseDialog') };
 const screens = ['homeScreen','addScreen','quizSetupScreen','quizScreen','resultsScreen'].map($);
 const aiAvailable = () => typeof globalThis.sample === 'function';
@@ -176,7 +177,7 @@ $('profileForm').addEventListener('submit', async event => {
   event.preventDefault();
   const name = $('profileName').value.trim();
   if (!name) return;
-  const profile = { id: crypto.randomUUID(), name, avatar: $('profileAvatar').value, level: $('profileLevel').value };
+  const profile = { id: createId(), name, avatar: $('profileAvatar').value, level: $('profileLevel').value };
   state.profiles.push(profile);
   try { await saveProfiles(); $('profileForm').reset(); await selectProfile(profile.id); }
   catch (error) { showNotice(error.message, 'error'); }
@@ -320,7 +321,7 @@ function updateUnreadable(){const blocked=extractedPages.some(page=>!page.text.t
 $('saveCourse').addEventListener('click',async()=>{
   if(extractedPages.some(page=>!page.text.trim()||page.readability==='illisible'))return showNotice('Corrige ou reprends chaque page illisible avant d’enregistrer.', 'error');
   const subject=$('subject').value==='Autre'?$('otherSubject').value.trim():$('subject').value;
-  const course={id:crypto.randomUUID(),name:$('courseName').value.trim(),subject,text:extractedPages.map((page,i)=>'Page '+(i+1)+'\n'+page.text.trim()).join('\n\n'),pages:extractedPages.map(page=>page.text.trim()),color:SUBJECT_COLORS[state.courses.length%SUBJECT_COLORS.length],createdAt:Date.now(),history:[],bestScore:0};
+  const course={id:createId(),name:$('courseName').value.trim(),subject,text:extractedPages.map((page,i)=>'Page '+(i+1)+'\n'+page.text.trim()).join('\n\n'),pages:extractedPages.map(page=>page.text.trim()),color:SUBJECT_COLORS[state.courses.length%SUBJECT_COLORS.length],createdAt:Date.now(),history:[],bestScore:0};
   try{state.courses.push(course);await saveActiveData();renderCourses();showScreen('homeScreen');showNotice('Ton cours est enregistré. Les photos ne sont pas conservées.','success');fileItems=[];extractedPages=[];}catch(error){state.courses=state.courses.filter(item=>item.id!==course.id);showNotice(error.message,'error');}
 });
 
@@ -383,7 +384,7 @@ function renderQuestion(){const q=state.questions[state.questionIndex];if(!q)ret
   else if(q.type==='trous'){const text=document.createElement('p');text.textContent=q.texte;$('answerArea').append(text);q.trous.forEach(blank=>{const input=document.createElement('input');input.className='answer-input';input.dataset.blank=String(blank.n);input.placeholder='Réponse '+blank.n;input.setAttribute('aria-label','Réponse pour le trou '+blank.n);$('answerArea').append(input);});if(profile.level==='petits'){const bank=document.createElement('div');bank.className='word-bank';q.banque_de_mots.forEach(word=>{const chip=document.createElement('button');chip.type='button';chip.className='word-chip';chip.textContent=word;chip.addEventListener('click',()=>{const next=Array.from($('answerArea').querySelectorAll('input')).find(input=>!input.value);if(next)next.value=word;});bank.append(chip);});$('answerArea').append(bank);}}
   else if(q.type==='association'){const pairs=q.paires;const choices=shuffle(pairs.map(item=>item.droite));pairs.forEach((pair,index)=>{const row=document.createElement('label');row.className='match-row';const left=document.createElement('span');left.textContent=pair.gauche;const select=document.createElement('select');select.dataset.match=String(index);const empty=document.createElement('option');empty.value='';empty.textContent='Choisir';select.append(empty);choices.forEach(choice=>{const option=document.createElement('option');option.value=choice;option.textContent=choice;select.append(option);});row.append(left,select);$('answerArea').append(row);});}
   else if(q.type==='ouverte'){const textarea=document.createElement('textarea');textarea.className='text-entry';textarea.rows=4;textarea.setAttribute('aria-label','Ta réponse');$('answerArea').append(textarea);}
-  else if(q.type==='flashcard'){const card=document.createElement('div');card.className='flashcard';card.textContent=q.recto;$('answerArea').append(card);const reveal=document.createElement('button');reveal.type='button';reveal.className='button';reveal.textContent='Voir la réponse';reveal.addEventListener('click',()=>{card.textContent=q.verso;reveal.classList.add('hidden');});$('answerArea').append(reveal);}
+  else if(q.type==='flashcard'){const card=document.createElement('div');card.className='flashcard';card.textContent=q.recto;$('answerArea').append(card);const reveal=document.createElement('button');reveal.type='button';reveal.className='button';reveal.textContent='Voir la réponse';const ratings=document.createElement('div');ratings.className='row hidden';['Je savais','À revoir'].forEach((label,index)=>{const button=document.createElement('button');button.type='button';button.className='button';button.textContent=label;button.addEventListener('click',()=>finishAnswer(q,index===0,index===0,label));ratings.append(button);});reveal.addEventListener('click',()=>{card.textContent=q.verso;reveal.classList.add('hidden');ratings.classList.remove('hidden');});$('answerArea').append(reveal,ratings);$('submitAnswer').classList.add('hidden');}
 }
 function speak(text){try{if(globalThis.tts&&typeof globalThis.tts.speak==='function'){globalThis.tts.speak(text);return;}if('speechSynthesis'in window){const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fr-FR';speechSynthesis.speak(utterance);}}catch(error){showNotice('La lecture vocale n’est pas disponible sur cet appareil.');}}
 async function gradeOpenAnswer(q,answer){const prompt='Évalue avec bienveillance cette réponse d’élève. Ne pénalise pas l’orthographe. Réponds uniquement en JSON strict: {"verdict":"correct|partiel|a_revoir","retour":"...","elements_manquants":[...]}. Question: '+q.consigne+' Réponse attendue: '+q.reponse_attendue+' Éléments clés: '+q.elements_cles.join(', ')+' Réponse de l’élève: '+answer;return askSample(prompt,'correction',[]);}
@@ -409,7 +410,8 @@ $('settingsButton').addEventListener('click',()=>{if(state.activeProfileId){cons
 $('closeSettings').addEventListener('click',()=>dialogs.settings.close());$('themeSelect').addEventListener('change',async()=>{setTheme($('themeSelect').value);try{await saveActiveData();}catch(error){showNotice(error.message,'error');}});
 $('settingsLevel').addEventListener('change',async()=>{const profile=state.profiles.find(item=>item.id===state.activeProfileId);if(!profile)return;profile.level=$('settingsLevel').value;updateProfileUI();try{await saveProfiles();await saveActiveData();}catch(error){showNotice(error.message,'error');}});
 $('clearProfileData').addEventListener('click',async()=>{if(!state.activeProfileId)return;if(!confirm('Effacer tous les cours et historiques de ce profil ?'))return;if(!confirm('Dernière confirmation : cette action est définitive pour ce profil. Continuer ?'))return;try{await deleteValue(profileKey(state.activeProfileId));state.courses=[];renderCourses();dialogs.settings.close();showNotice('Les données de ce profil ont été effacées.','success');}catch(error){showNotice(error.message,'error');}});
-$('[data-home]')?.addEventListener('click',()=>showScreen('homeScreen'));document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',()=>showScreen('homeScreen')));
+function cancelAddFlow(){cancelReadingRequested=true;fileItems=[];extractedPages=[];$('fileInput').value='';showScreen('homeScreen');}
+document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',cancelAddFlow));
 
 async function initialize(){
   $('aiBanner').classList.toggle('hidden',aiAvailable());
