@@ -345,11 +345,11 @@ function validVisual(visual){if(visual===null||visual===undefined)return true;if
   if(visual.type==='tableau')return Array.isArray(visual.entetes)&&Array.isArray(visual.lignes)&&visual.lignes.every(row=>Array.isArray(row));return false;
 }
 function validQuestion(q,course,level){
-  if(!q||!['qcm','vrai_faux','trous','association','ouverte','flashcard'].includes(q.type)||typeof q.consigne!=='string'||typeof q.explication!=='string'||!q.source||typeof q.source.extrait!=='string'||!normalize(course.text).includes(normalize(q.source.extrait))||!validVisual(q.visuel??null))return false;
+  if(!q||!['qcm','vrai_faux','trous','association','ouverte','flashcard'].includes(q.type)||typeof q.consigne!=='string'||typeof q.explication!=='string'||!q.source||typeof q.source.extrait!=='string'||!normalize(q.source.extrait)||!normalize(course.text).includes(normalize(q.source.extrait))||!validVisual(q.visuel??null))return false;
   if(level==='petits'&&q.type==='ouverte')return false;
   if(q.type==='qcm')return Array.isArray(q.propositions)&&q.propositions.length===4&&q.propositions.every(item=>typeof item==='string')&&Number.isInteger(q.bonne_reponse)&&q.bonne_reponse>=0&&q.bonne_reponse<4;
   if(q.type==='vrai_faux')return typeof q.affirmation==='string'&&typeof q.reponse==='boolean'&&(q.reponse||typeof q.correction==='string');
-  if(q.type==='trous')return typeof q.texte==='string'&&Array.isArray(q.trous)&&q.trous.length>0&&q.trous.every((item,index)=>Number.isInteger(item.n)&&Array.isArray(item.reponses_acceptees)&&item.reponses_acceptees.length>0)&&q.texte.includes('{{1}}')&&(level!=='petits'||Array.isArray(q.banque_de_mots)&&q.banque_de_mots.length>0);
+  if(q.type==='trous')return typeof q.texte==='string'&&Array.isArray(q.trous)&&q.trous.length>0&&q.trous.every((item,index)=>Number.isInteger(item.n)&&item.n===index+1&&q.texte.includes('{{'+item.n+'}}')&&Array.isArray(item.reponses_acceptees)&&item.reponses_acceptees.length>0&&item.reponses_acceptees.every(value=>typeof value==='string'&&value.trim()))&&q.texte.includes('{{1}}')&&(level!=='petits'||Array.isArray(q.banque_de_mots)&&q.banque_de_mots.length>0);
   if(q.type==='association')return Array.isArray(q.paires)&&q.paires.length>=3&&q.paires.length<=6&&q.paires.every(pair=>typeof pair.gauche==='string'&&typeof pair.droite==='string');
   if(q.type==='ouverte')return typeof q.reponse_attendue==='string'&&Array.isArray(q.elements_cles);
   if(q.type==='flashcard')return typeof q.recto==='string'&&typeof q.verso==='string';return false;
